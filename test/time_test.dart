@@ -1,9 +1,12 @@
 import 'package:clock/clock.dart';
 import 'package:test/test.dart';
 import 'package:time/time.dart';
+import 'package:timezone/timezone.dart' as tz;
+import 'package:timezone/data/latest.dart' as tz;
 
 void main() {
   final date = DateTime(2000, 1, 1);
+  tz.initializeTimeZones();
 
   group('TimeExtension', () {
     group('Integers', () {
@@ -124,6 +127,30 @@ void main() {
         final original = DateTime(2020, 1, 1, 12, 30, 15, 500, 250);
         final reconstructed = original.date + original.timeOfDay;
         expect(reconstructed, equals(original));
+      });
+
+      test('handles utc isToday correctly across DST switch', () {
+        final location = tz.getLocation('Europe/Bucharest');
+        tz.setLocalLocation(location);
+        final now = tz.TZDateTime.local(2026, 3, 29, 16);
+
+        withClock(Clock.fixed(now), () {
+          final tomorrowUtc = DateTime.utc(2026, 3, 30);
+
+          /// Older implementation of _calculateDifference from time: 2.1.6
+          int oldCalculateDifference(DateTime date) {
+            final now = clock.now();
+            return DateTime(date.year, date.month, date.day).difference(DateTime(now.year, now.month, now.day)).inDays;
+          }
+
+          expect(
+            oldCalculateDifference(tomorrowUtc),
+            0,
+            reason: 'Old implementation will mark UTC tomorrow as todaytimezones',
+          );
+
+          expect(tomorrowUtc.isToday, false, reason: 'New implementation handles UTC correctly');
+        });
       });
 
       test('can handle isToday', () {
