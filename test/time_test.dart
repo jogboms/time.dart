@@ -135,6 +135,7 @@ void main() {
         final now = tz.TZDateTime.local(2026, 3, 29, 16);
 
         withClock(Clock.fixed(now), () {
+          final todayUtc = DateTime.utc(2026, 3, 29);
           final tomorrowUtc = DateTime.utc(2026, 3, 30);
 
           /// Older implementation of _calculateDifference from time: 2.1.6
@@ -144,11 +145,17 @@ void main() {
           }
 
           expect(
+            oldCalculateDifference(todayUtc),
+            0,
+            reason: 'Old implementation will mark UTC today as today',
+          );
+          expect(
             oldCalculateDifference(tomorrowUtc),
             0,
-            reason: 'Old implementation will mark UTC tomorrow as todaytimezones',
+            reason: 'Old implementation will mark UTC tomorrow as today',
           );
 
+          expect(todayUtc.isToday, true, reason: 'New implementation handles UTC correctly');
           expect(tomorrowUtc.isToday, false, reason: 'New implementation handles UTC correctly');
         });
       });
