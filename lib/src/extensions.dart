@@ -139,8 +139,8 @@ extension DateTimeTimeExtension on DateTime {
   bool isAtSameMicrosecondAs(DateTime other) => isAtSameMillisecondAs(other) && microsecond == other.microsecond;
 
   static int _calculateDifference(DateTime date) {
-    final now = clock.now();
-    return DateTime(date.year, date.month, date.day).difference(DateTime(now.year, now.month, now.day)).inDays;
+    final now = date.isUtc ? clock.now().toUtc() : clock.now();
+    return date.date.difference(now.date).inDays;
   }
 
   /// Returns a range of dates to [to], exclusive start, inclusive end

@@ -28,8 +28,13 @@ jobs:
       - name: Analyze
         run: dart analyze lib
 
+      - name: Run Bucharest timezone regression
+        env:
+          TZ: Europe/Bucharest
+        run: dart test --tags bucharest_tz
+
       - name: Run tests
-        run: dart test --coverage coverage
+        run: dart test --exclude-tags bucharest_tz --coverage coverage
 
       - name: Coverage
         run: dart run coverage:format_coverage -l -i ./coverage/test/time_test.dart.vm.json -o ./coverage/lcov.info
