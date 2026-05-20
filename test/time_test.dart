@@ -159,6 +159,28 @@ void main() {
         });
       });
 
+      test('can handle isPast', () {
+        final today = date;
+        withClock(Clock.fixed(today), () {
+          final yesterday = today.subtract(Duration(days: 1));
+          final tomorrow = today.add(Duration(days: 1));
+          expect(today.isPast, false);
+          expect(yesterday.isPast, true);
+          expect(tomorrow.isPast, false);
+        });
+      });
+
+      test('can handle isFuture', () {
+        final today = date;
+        withClock(Clock.fixed(today), () {
+          final yesterday = today.subtract(Duration(days: 1));
+          final tomorrow = today.add(Duration(days: 1));
+          expect(today.isFuture, false);
+          expect(yesterday.isFuture, false);
+          expect(tomorrow.isFuture, true);
+        });
+      });
+
       test('can handle isLeapYear', () {
         expect(DateTime(2020, 10, 10).isLeapYear, true);
         expect(DateTime(2019, 10, 10).isLeapYear, false);
