@@ -60,6 +60,12 @@ extension DateTimeTimeExtension on DateTime {
       // Leap years are used since 1582.
       year >= 1582 && year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
 
+  /// Returns true if this DateTime is in the past.
+  bool get isPast => isBefore(clock.now());
+
+  /// Returns true if this DateTime is in the future.
+  bool get isFuture => isAfter(clock.now());
+
   /// Returns the amount of days that are in this month.
   ///
   /// Accounts for leap years.
