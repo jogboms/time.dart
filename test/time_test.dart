@@ -497,6 +497,22 @@ void main() {
         expect(hours.single, end);
       });
 
+      test('does not overshoot the end when step does not divide the range', () {
+        final start = DateTime(2019);
+        final end = start + 2.days + 12.hours;
+        final days = start.to(end).toList();
+        expect(days, [start + 1.days, start + 2.days]);
+        expect(days.every((it) => !it.isAfter(end)), isTrue);
+      });
+
+      test('does not overshoot the end when stepping backwards', () {
+        final start = DateTime(2019);
+        final end = start - (2.days + 12.hours);
+        final days = start.to(end).toList();
+        expect(days, [start - 1.days, start - 2.days]);
+        expect(days.every((it) => !it.isBefore(end)), isTrue);
+      });
+
       group('can handle copyWith', () {
         test('without null values', () {
           final initial = DateTime(2019, 2, 4, 24, 50, 45, 1, 1);
