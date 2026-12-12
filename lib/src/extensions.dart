@@ -153,22 +153,18 @@ extension DateTimeTimeExtension on DateTime {
     if (isAtSameMomentAs(to)) return;
 
     if (isBefore(to)) {
-      var value = this + by;
-      yield value;
-
       var count = 1;
-      while (value.isBefore(to)) {
-        value = this + (by * ++count);
+      var value = this + by;
+      while (!value.isAfter(to)) {
         yield value;
+        value = this + (by * ++count);
       }
     } else {
-      var value = this - by;
-      yield value;
-
       var count = 1;
-      while (value.isAfter(to)) {
-        value = this - (by * ++count);
+      var value = this - by;
+      while (!value.isBefore(to)) {
         yield value;
+        value = this - (by * ++count);
       }
     }
   }
